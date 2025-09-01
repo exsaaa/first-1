@@ -1,0 +1,410 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Georgia", cursive;
+  overflow-x: hidden;
+}
+
+/* Halaman Home */
+.home {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 1s ease-in-out;
+}
+
+/* Logo Kanan Atas */
+.logo-top-right {
+  position: absolute; /* tetap di pojok kanan atas */
+  top: 1px;
+}
+
+.logo-top-right img {
+  height: 120px; /* atur ukuran logo */
+  width: auto; /* biar proporsional */
+  display: block;
+}
+
+/* Tombol prev next */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: white;
+  font-size: 18px;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 3;
+  border-radius: 5px;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 0, 0, 0.6); /* lebih jelas saat hover */
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+  left: 20px;
+}
+.next {
+  right: 20px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+.dots span {
+  height: 6px;
+  width: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dots span.active {
+  background: white;
+}
+
+/* Page 2 */
+.page-2 {
+  min-height: 100vh;
+  background: white;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 20px;
+}
+
+.new-release {
+  font-family: "Georgia", serif;
+  font-size: 30px;
+  font-style: italic;
+  margin-bottom: 1px;
+}
+
+.release-image img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 6px;
+  margin-top: -10px;
+}
+
+/* STREAM NOW BUTTON */
+.stream-now {
+  margin-top: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.stream-btn {
+  background: #000;
+  color: #fff;
+  font-size: 18px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Georgia", cursive;
+  transition: 0.3s;
+}
+
+.stream-btn:hover {
+  background: #70001c;
+  transform: scale(1.05);
+}
+
+/* PAGE 3 (ABOUT) */
+.page-3 {
+  padding: 30px 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.page-3 .about-title {
+  font-family: "Georgia", cursive;
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.page-3 .about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+  margin-bottom: 25px;
+}
+
+.page-3 {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+}
+
+.about-text {
+  font-size: 1rem;
+  font-family: "Georgia", serif;
+  line-height: 1.7;
+  text-align: justify;
+  text-indent: 2em;
+  margin-bottom: 1em;
+  overflow: hidden;
+  transition: max-height 0.8s ease-in-out, opacity 0.6s ease-in-out;
+}
+
+/* Paragraf pertama terlihat sebagian sebelum klik */
+.about-text.first {
+  max-height: 6em; /* tampilkan sekitar 3–4 baris */
+  position: relative;
+  opacity: 1;
+}
+
+/* Paragraf lain tersembunyi sepenuhnya */
+.about-text.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* Semua paragraf diperluas saat klik Show More */
+.about-text.expanded {
+  max-height: 1000px; /* tinggi cukup untuk seluruh paragraf */
+  opacity: 1;
+}
+
+.toggle-text {
+  display: inline-block;
+  color: #000000;
+  cursor: pointer;
+  user-select: none;
+  font-weight: lighter;
+}
+
+.toggle-text:hover {
+  color: #646464;
+  transform: scale(1.05);
+  background: none;
+}
+
+/* Animasi scroll muncul */
+.hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PAGE 5 (CONTACT FORM) */
+.page-5 {
+  padding: 60px 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  width: 100%; /* biar selalu penuh di parent */
+  box-sizing: border-box;
+}
+
+.page-5 .contact-title {
+  font-family: "Georgia", cursive;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.contact-subtitle {
+  font-family: georgia;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: georgia;
+  width: 100%;
+}
+
+.form-group {
+  text-align: left;
+  width: 100%;
+}
+
+.form-group label {
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.send-btn {
+  background: #111;
+  color: #fff;
+  padding: 14px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background: #70001c;
+}
+
+.popup-content {
+  background: #222;
+  padding: 15px 15px;
+  border-radius: 12px;
+  color: #fff;
+  text-align: center;
+  max-width: 200px;
+  animation: fadeIn 0.3s ease-in-out;
+  font-size: 0.9rem;
+  font-family: georgia;
+}
+
+.close-popup {
+  float: right;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* FOOTER STYLE */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-family: Georgia, serif;
+  background: #fff;
+  color: #000;
+}
+
+.footer-logo img {
+  width: 150px;
+  margin-bottom: 15px;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+.footer-links {
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  color: #000;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-socials {
+  margin-top: 15px;
+}
+
+.footer-socials a {
+  margin: 0 8px;
+  font-size: 1.3rem;
+  color: #000; /* hitam */
+  transition: 0.2s;
+}
+
+.footer-socials a:hover {
+  color: #555; /* abu-abu saat hover */
+}
+
+/* 📱 RESPONSIVE */
+/* Responsive untuk layar kecil */
+@media (max-width: 600px) {
+  .page-5 {
+    padding: 40px 15px;
+  }
+
+  .page-5 .contact-title {
+    font-size: 2rem;
+  }
+
+  .form-group label {
+    font-size: 1rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+
+  .send-btn {
+    font-size: 1rem;
+    padding: 12px;
+    width: 100%;
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Show platforms when active */
+.stream-now.active .platforms {
+  display: flex;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .TULISAN-TENGAH {
+    font-size: 50px;
+    letter-spacing: 8px;
+  }
+  .release-title {
+    font-size: 32px;
+  }
+  .new-release {
+    font-size: 20px;
+  }
+}
